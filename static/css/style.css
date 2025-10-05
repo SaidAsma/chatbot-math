@@ -1,0 +1,134 @@
+/* Style global */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-size: cover; /* Adapter l'image de fond à l'écran */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Conteneur principal du chatbot */
+.container {
+    max-width: 800px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.9); /* Fond blanc semi-transparent */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); /* Ombre plus marquée */
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease-in-out;
+}
+
+/* Animation d'apparition */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Titre du chatbot */
+h1 {
+    text-align: center;
+    font-size: 3rem; /* Taille augmentée */
+    color: #4caf50; /* Couleur modernisée */
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2); /* Ombre de texte */
+}
+
+/* Conteneur des messages */
+#chat-container {
+    height: 400px;
+    overflow-y: auto;
+    border: 2px solid #ddd;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #e3f2fd, #ffffff);
+    box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* Messages de l'utilisateur */
+.user-message {
+    background-color: #4caf50; /* Couleur modernisée */
+    color: #fff;
+    text-align: right;
+    border-top-right-radius: 0;
+    animation: slideInRight 0.6s forwards;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Messages du bot */
+.bot-message {
+    background-color: #e8f5e9; /* Vert pastel pour contraste */
+    color: #1b5e20;
+    text-align: left;
+    border-top-left-radius: 0;
+    animation: slideInLeft 0.6s forwards;
+    font-style: italic;
+}
+
+/* Zone de saisie du message */
+#message-input {
+    width: calc(100% - 90px);
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    font-size: 1rem;
+    outline: none;
+    background: #fafafa; /* Fond légèrement gris */
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#message-input:focus {
+    border-color: #4caf50; /* Vert lors de la mise au point */
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5); /* Effet lumineux */
+}
+
+/* Bouton d’envoi */
+#send-btn {
+    width: 80px;
+    height: 80px; /* Forme carrée pour être parfaitement rond */
+    padding: 12px;
+    background: radial-gradient(circle, #4caf50, #388e3c); /* Dégradé moderne */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem; /* Police légèrement augmentée */
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+#send-btn:hover {
+    background-color: #2e7d32; /* Couleur plus sombre au survol */
+    transform: scale(1.1);
+}
+
+/* Zone mobile */
+@media (max-width: 768px) {
+    .container {
+        padding: 25px;
+        width: 90%;
+    }
+
+    #chat-container {
+        height: 300px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+}

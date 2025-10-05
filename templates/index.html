@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Chatbot</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML" type="text/javascript"></script>
+    <style>
+   body {
+    font-family: 'Poppins', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(-45deg, #2e86de, #17a589, #f5b041, #ec7063);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.math-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0) 70%);
+}
+
+.math-emojis span {
+    position: absolute;
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.15);
+    animation: floatMath 12s ease-in-out infinite;
+    transform: translate(-50%, -50%);
+}
+
+.math-emojis span:nth-child(1) {
+    top: 15%;
+    left: 25%;
+    animation-delay: 0s;
+}
+
+.math-emojis span:nth-child(2) {
+    top: 30%;
+    left: 70%;
+    animation-delay: 2s;
+}
+
+.math-emojis span:nth-child(3) {
+    top: 50%;
+    left: 40%;
+    animation-delay: 4s;
+}
+
+.math-emojis span:nth-child(4) {
+    top: 70%;
+    left: 20%;
+    animation-delay: 6s;
+}
+
+.math-emojis span:nth-child(5) {
+    top: 85%;
+    left: 80%;
+    animation-delay: 8s;
+}
+
+.math-emojis span:nth-child(6) {
+    top: 10%;
+    left: 50%;
+    animation-delay: 10s;
+}
+
+.math-emojis span:nth-child(7) {
+    top: 45%;
+    left: 90%;
+    animation-delay: 12s;
+}
+
+.math-emojis span:nth-child(8) {
+    top: 75%;
+    left: 60%;
+    animation-delay: 14s;
+}
+
+.math-emojis span:nth-child(9) {
+    top: 35%;
+    left: 10%;
+    animation-delay: 16s;
+}
+
+.math-emojis span:nth-child(10) {
+    top: 95%;
+    left: 50%;
+    animation-delay: 18s;
+}
+
+@keyframes floatMath {
+    0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translate(-50%, -55%) scale(1);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0.7;
+    }
+}
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+h1 {
+    color: #ffffff;
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#chat-container {
+    height: 300px;
+    overflow-y: auto;
+    border-radius: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+.message {
+    margin: 10px 0;
+    padding: 12px 20px;
+    border-radius: 20px;
+    font-size: 1rem;
+    max-width: 75%;
+    color: white;
+    line-height: 1.5;
+    position: relative;
+    word-wrap: break-word;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.user-message {
+    background: linear-gradient(135deg, #74ebd5, #acb6e5);
+    margin-left: auto;
+    text-align: right;
+}
+
+.bot-message {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    margin-right: auto;
+    text-align: left;
+}
+
+#message-input {
+    width: calc(100% - 60px);
+    padding: 15px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    outline: none;
+    background: rgba(255, 255, 255, 0.3);
+    color: rgb(50, 50, 50);
+    box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s ease;
+}
+
+#message-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#send-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #5efc8d, #2bc0e4);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#send-btn:hover {
+    background: linear-gradient(135deg, #2bc0e4, #5efc8d);
+    transform: scale(1.1);
+}
+
+#send-btn:active {
+    transform: scale(0.95);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+        
+    </style>
+    
+</head>
+<body>
+    <div class="decorative-background"></div>
+    <div class="container">
+        <h1>Math Chatbot</h1>
+        <div id="chat-container">
+            <!-- Messages will appear here -->
+        </div>
+        <div>
+            <input type="text" id="message-input" placeholder="Ask a math question..." />
+            <button id="send-btn">Send</button>
+        </div>
+        <div class="math-background">
+            <div class="math-emojis">
+                <span style="--i: 1;">\( \sqrt{a^2 + b^2} \)</span>
+                <span style="--i: 2;">\( E = mc^2 \)</span>
+                <span style="--i: 3;">\( \int_0^\infty x^2 \, dx \)</span>
+                <span style="--i: 4;">\( \frac{dy}{dx} \)</span>
+                <span style="--i: 5;">\( \log(x) \)</span>
+                <span style="--i: 6;">\( \pi \)</span>
+                <span style="--i: 7;">\( \Delta x \)</span>
+                <span style="--i: 8;">\( \sum_{i=1}^{n} x_i \)</span>
+                <span style="--i: 9;">\( \infty \)</span>
+                <span style="--i: 10;">\( f(x) = ax^2 + bx + c \)</span>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        const chatContainer = document.getElementById('chat-container');
+        const messageInput = document.getElementById('message-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        // Add a message to the chat container
+        function addMessage(message, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            messageDiv.textContent = message;
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            MathJax.Hub.Queue(["Typeset", MathJax.Hub, messageDiv]); // Typeset MathJax for math expressions
+        }
+
+        // Clean the user input
+        function cleanInput(input) {
+            let cleanedInput = input.trim();
+            cleanedInput = cleanedInput.replace(/\s+/g, ' ');
+            cleanedInput = cleanedInput.replace(/[^0-9a-zA-Z+\-*/().^= ]/g, '');
+            return cleanedInput;
+        }
+
+        sendBtn.addEventListener('click', async () => {
+            const userMessage = messageInput.value.trim();
+            if (!userMessage) return;
+
+            const cleanedMessage = cleanInput(userMessage);
+            addMessage(`You: ${cleanedMessage}`, 'user');
+
+            try {
+                const response = await fetch('/math', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: cleanedMessage }),
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    addMessage(data.message, 'bot');
+                } else {
+                    addMessage('Bot: Sorry, I encountered an error.', 'bot');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                addMessage('Bot: Unable to connect to the server.', 'bot');
+            }
+
+            messageInput.value = '';
+        });
+
+        // Allow sending messages with "Enter" key
+        messageInput.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') {
+                sendBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
